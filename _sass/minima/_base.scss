@@ -28,7 +28,6 @@ body {
 
 p {
   font-size: $base-font-size;
-  text-align: justify;
 }
 
 
@@ -110,11 +109,6 @@ a {
 
   &:visited {
     color: darken($brand-color, 10%);
-  }
-
-  &:hover {
-    color: $text-color;
-    text-decoration: underline;
   }
 }
 

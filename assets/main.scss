@@ -13,7 +13,7 @@ $base-line-height: 1.6;
 $spacing-unit:     2rem;
 
 $text-color:       #0a0a0a;
-$background-color: #ffffff;
+$background-color: var(--color-background);
 
 $shade-color:      #0f4c75;
 $brand-color:      #3282b8;
@@ -41,23 +41,15 @@ $error-color-fg: #dc2626;
 
 // Modern CSS Custom Properties with Dark Mode Support
 :root {
-  // Light theme colors
-  --color-primary: #0f4c75;
-  --color-primary-light: #3282b8;
-  --color-primary-dark: #0a3658;
-  --color-accent: #bb86fc;
-  --color-text: #0a0a0a;
-  --color-text-secondary: #2d3748;
-  --color-text-muted: #4a5568;
+  --color-primary: #145da3;
+  --color-primary-dark: #214e7d;
+  --color-text: #202935;
+  --color-text-secondary: #364556;
+  --color-text-muted: #536379;
   --color-background: #ffffff;
-  --color-surface: #f8fafc;
-  --color-border: #e2e8f0;
-  --color-border-light: #f1f5f9;
-
-  // Light theme shadows
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --color-surface: #f4f7fa;
+  --color-border: #d0dae5;
+  --color-border-light: #e4eaf1;
 
   // Borders and spacing (theme-agnostic)
   --border-radius-sm: 0.375rem;
@@ -81,47 +73,27 @@ $error-color-fg: #dc2626;
 
   // Text offset and spacing
   --text-underline-offset: 0.1875rem;
-  --transform-hover-offset: -0.125rem;
 }
 
-// Dark theme colors (applied when [data-theme="dark"] is set)
+@mixin dark-theme {
+  --color-primary: #83bfff;
+  --color-primary-dark: #a4cbef;
+  --color-text: #edf2f8;
+  --color-text-secondary: #d0dae5;
+  --color-text-muted: #aab9cb;
+  --color-background: #141a22;
+  --color-surface: #202935;
+  --color-border: #404e60;
+  --color-border-light: #324051;
+}
+
 [data-theme="dark"] {
-  --color-primary: #60a5fa;
-  --color-primary-light: #93c5fd;
-  --color-primary-dark: #3b82f6;
-  --color-accent: #bb86fc;
-  --color-text: #e2e8f0;
-  --color-text-secondary: #cbd5e0;
-  --color-text-muted: #a0aec0;
-  --color-background: #0f172a;
-  --color-surface: #1e293b;
-  --color-border: #334155;
-  --color-border-light: #475569;
-
-  // Dark theme shadows
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  @include dark-theme;
 }
 
-// System preference dark mode (when user hasn't explicitly chosen)
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-primary: #60a5fa;
-    --color-primary-light: #93c5fd;
-    --color-primary-dark: #3b82f6;
-    --color-accent: #bb86fc;
-    --color-text: #e2e8f0;
-    --color-text-secondary: #cbd5e0;
-    --color-text-muted: #a0aec0;
-    --color-background: #0f172a;
-    --color-surface: #1e293b;
-    --color-border: #334155;
-    --color-border-light: #475569;
-
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  :root:not([data-theme]) {
+    @include dark-theme;
   }
 }
 
@@ -132,7 +104,8 @@ $error-color-fg: #dc2626;
 
 html {
     scroll-behavior: smooth;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    // Keep centered content in place when navigating between short and long pages.
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -142,7 +115,6 @@ body {
     background-color: var(--color-background);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 // Modern typography
@@ -195,17 +167,22 @@ ul, ol {
     }
 }
 
-// Enhanced layout
+// Shared page boundaries
+.wrapper,
+.footer-col-wrapper {
+    max-width: $content-width;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+
+    @media (max-width: $on-laptop) {
+        padding: 0 var(--spacing-sm);
+    }
+}
+
 .page-content {
     margin-top: var(--spacing-xl);
     margin-bottom: var(--spacing-xl);
     padding: 0;
-
-    .wrapper {
-        max-width: $content-width;
-        margin: 0 auto;
-        padding: 0 var(--spacing-md);
-    }
 }
 
 // Allow tables to break out of container
@@ -216,13 +193,8 @@ ul, ol {
 // Modern responsive header design
 .site-header {
     margin-top: 0;
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
-
-    .wrapper {
-        max-width: $content-width;
-        margin: 0 auto;
-        padding: 0 var(--spacing-lg);
-    }
+    min-height: auto;
+    border-bottom: 1px solid var(--color-border);
 
     .header-content {
         display: flex;
@@ -233,17 +205,13 @@ ul, ol {
     }
 
     .site-title {
-        color: white !important;
+        color: var(--color-text);
+        margin: 0;
+        width: auto;
         text-decoration: none;
-        transition: transform 0.3s ease;
         display: flex;
         flex-direction: column;
         line-height: 1.2;
-
-        &:hover {
-            transform: translateY(var(--transform-hover-offset));
-            text-decoration: none;
-        }
 
         .site-name {
             font-size: 1.75rem;
@@ -256,7 +224,8 @@ ul, ol {
 
         .site-subtitle {
             font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.85);
+            color: var(--color-text-muted);
+            letter-spacing: normal;
             font-weight: 400;
             margin-top: var(--spacing-xs);
         }
@@ -268,51 +237,34 @@ ul, ol {
         gap: var(--spacing-xs);
 
         .nav-link {
-            color: rgba(255, 255, 255, 0.95) !important;
+            color: var(--color-text-secondary);
             text-decoration: none;
-            padding: var(--spacing-xs) calc(var(--spacing-xs) * 1.4);
-            border-radius: var(--border-radius-sm);
-            transition: all 0.2s ease;
-            font-weight: 500;
+            padding: var(--spacing-xs) 0.375rem;
             font-size: 0.95rem;
             white-space: nowrap;
 
-            &:hover {
-                background: rgba(255, 255, 255, 0.15);
-                color: white !important;
-            }
-
             &.active {
-                background: rgba(255, 255, 255, 0.2);
-                color: white !important;
+                color: var(--color-primary);
+                text-decoration: underline;
+                text-decoration-thickness: 2px;
+                text-underline-offset: 0.35em;
             }
         }
 
         .theme-toggle {
             background: none;
             border: none;
-            color: white;
+            color: var(--color-text);
             cursor: pointer;
             font-size: 1.1rem;
             padding: 0;
             margin-left: calc(var(--spacing-xs) * 0.8);
             border-radius: var(--border-radius-sm);
-            transition: all 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
             width: var(--button-size);
             height: var(--button-size);
-
-            &:hover {
-                background: rgba(255, 255, 255, 0.15);
-                transform: scale(1.05);
-            }
-
-            &:focus {
-                outline: var(--border-width-thick) solid var(--color-accent);
-                outline-offset: var(--spacing-xs);
-            }
 
             .theme-icon {
                 transition: transform 0.3s ease;
@@ -325,108 +277,25 @@ ul, ol {
     }
 }
 
-// Dark mode header styling
-[data-theme="dark"] .site-header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .site-header {
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    }
-}
-
-// Dark mode specific overrides for better contrast
-[data-theme="dark"] {
-    a:visited {
-        color: #93c5fd !important; // Lighter blue for visited links
-    }
-
-    // Keep header links white
-    .site-header {
-        a, a:visited, .nav-link, .nav-link:visited, .site-title {
-            color: white !important;
-        }
-    }
-
-    code {
-        color: #e2e8f0 !important; // Light text for code elements
-        background-color: #161b22 !important; // Much darker background for code
-        border-color: #4b5563 !important;
-    }
-
-    // Make code inside links visually distinct
-    a > code, a code {
-        color: #60a5fa !important; // Blue color to indicate it's a link
-        background-color: #1e293b !important; // Slightly lighter background
-        border-color: #60a5fa !important; // Blue border to match
-    }
-
-    a:hover > code, a:hover code {
-        color: #93c5fd !important; // Lighter blue on hover
-        background-color: #334155 !important; // Even lighter background on hover
-    }
-
-    pre {
-        background-color: #161b22 !important;
-        border-color: #4b5563 !important;
-        color: #e2e8f0 !important;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        a:visited {
-            color: #93c5fd !important; // Lighter blue for visited links
-        }
-
-        // Keep header links white
-        .site-header {
-            a, a:visited, .nav-link, .nav-link:visited, .site-title {
-                color: white !important;
-            }
-        }
-
-        code {
-            color: #e2e8f0 !important; // Light text for code elements
-            background-color: #161b22 !important; // Much darker background for code
-            border-color: #4b5563 !important;
-        }
-
-        // Make code inside links visually distinct
-        a > code, a code {
-            color: #60a5fa !important; // Blue color to indicate it's a link
-            background-color: #1e293b !important; // Slightly lighter background
-            border-color: #60a5fa !important; // Blue border to match
-        }
-
-        a:hover > code, a:hover code {
-            color: #93c5fd !important; // Lighter blue on hover
-            background-color: #334155 !important; // Even lighter background on hover
-        }
-
-        pre {
-            background-color: #161b22 !important;
-            border-color: #4b5563 !important;
-            color: #e2e8f0 !important;
-        }
-    }
-}
-
 // Modern footer
 .site-footer {
     padding: 0 0 var(--spacing-lg);
     background-color: var(--color-surface);
     border-top: var(--border-width) solid var(--color-border);
 
-    .footer-col-wrapper {
-        max-width: $content-width;
-        margin: 0 auto;
-        padding: 0 var(--spacing-md);
-    }
-
     .footer-col {
         padding-left: 0;
+    }
+
+    .footer-col-2 {
+        float: right;
+    }
+
+    @media (max-width: $on-palm) {
+        .footer-col {
+            width: 100%;
+            float: none;
+        }
     }
 
     ul {
@@ -438,46 +307,23 @@ ul, ol {
     }
 }
 
-// Enhanced links
 a {
     color: var(--color-primary);
-    text-decoration: none;
-    transition: all 0.2s ease;
-
-    &:hover {
-        color: var(--color-primary-light);
-        text-decoration: underline;
-        text-decoration-color: var(--color-accent);
-        text-underline-offset: var(--text-underline-offset);
-    }
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: var(--text-underline-offset);
 
     &:visited {
         color: var(--color-primary-dark);
     }
 }
 
-// Modern content cards
 .content-card {
-    background: var(--color-background);
-    border-radius: var(--border-radius-lg);
-    box-shadow: var(--shadow-sm);
-    padding: var(--spacing-lg);
     margin-bottom: var(--spacing-lg);
-    border: var(--border-width) solid var(--color-border-light);
-    transition: all 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-
-    &:hover {
-        transform: translateY(var(--transform-hover-offset));
-        box-shadow: var(--shadow-md);
-        border-color: var(--color-border);
-    }
 
     h2 {
         margin-top: 0;
-        color: var(--color-primary);
-        font-size: 1.25rem;
-        font-weight: 600;
-        transition: color 0.3s ease;
+        font-size: 1.35rem;
     }
 }
 
@@ -513,10 +359,6 @@ pre {
         border-radius: 4px;
         border: 2px solid transparent;
         background-clip: content-box;
-
-        &:hover {
-            background-color: var(--color-text-muted);
-        }
     }
 
     &::-webkit-scrollbar-corner {
@@ -529,15 +371,16 @@ code {
     background-color: var(--color-surface);
     border: var(--border-width) solid var(--color-border-light);
     font-size: 0.9em;
+    color: var(--color-text-secondary);
+}
+
+a code {
+    color: inherit;
 }
 
 // Mobile responsive design
 @media (max-width: 768px) {
     .site-header {
-        .wrapper {
-            padding: 0 var(--spacing-sm);
-        }
-
         .header-content {
             flex-direction: column;
             gap: var(--spacing-sm);
@@ -580,14 +423,9 @@ code {
     .page-content {
         margin-top: var(--spacing-lg);
         margin-bottom: var(--spacing-lg);
-
-        .wrapper {
-            padding: 0 var(--spacing-sm);
-        }
     }
 
     .content-card {
-        padding: var(--spacing-md);
         margin-bottom: var(--spacing-md);
     }
 
@@ -597,26 +435,10 @@ code {
 }
 
 // Focus states for accessibility
-a:focus,
-button:focus {
-    outline: var(--border-width-thick) solid var(--color-accent);
+a:focus-visible,
+button:focus-visible {
+    outline: var(--border-width-thick) solid var(--color-primary);
     outline-offset: var(--spacing-xs);
-}
-
-// Animation for smooth interactions
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(var(--spacing-md));
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.fade-in-up {
-    animation: fadeInUp 0.6s ease-out;
 }
 
 /* lato-regular - latin */
@@ -702,39 +524,29 @@ button:focus {
 // Software page grid layout
 .software-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--spacing-md);
     margin-top: var(--spacing-md);
 }
 
 .software-item {
-    background: var(--color-surface);
-    border-radius: var(--border-radius-md);
-    padding: var(--spacing-sm);
-    padding-top: 0;
-    border: var(--border-width) solid var(--color-border);
-    transition: all 0.2s ease;
-
-    &:hover {
-        transform: translateY(var(--transform-hover-offset));
-        box-shadow: var(--shadow-sm);
-        border-color: var(--color-primary);
-    }
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--spacing-sm);
+    overflow-wrap: anywhere;
 
     h3 {
-        margin-top: 0;
-        margin-bottom: var(--spacing-xs);
-        font-size: 1.1rem;
+        margin: 0 0 var(--spacing-xs);
+        font: bold 1.05rem/1.4 $base-font-family;
+        min-height: 32px;
 
         a {
-            color: var(--color-primary);
-            text-decoration: none;
-            transition: color 0.2s ease;
-
-            &:hover {
-                color: var(--color-primary-light);
-            }
+            font-weight: inherit;
         }
+    }
+
+    p {
+        font-size: 0.95rem;
+        color: var(--color-text-secondary);
     }
 }
 
@@ -776,32 +588,6 @@ button:focus {
             }
         }
     }
-
-    h3 {
-        color: var(--color-text);
-        font-size: 1.1rem;
-        margin-top: var(--spacing-md);
-        margin-bottom: var(--spacing-sm);
-
-        &:first-of-type {
-            margin-top: var(--spacing-sm);
-        }
-    }
-}
-
-// Software page - remove card styling for top-level sections
-.page-content .content-card {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    padding-bottom: var(--spacing-lg) !important;
-
-    &:hover {
-        transform: none !important;
-        box-shadow: none !important;
-        border-color: transparent !important;
-    }
 }
 
 // Mobile responsive design for software grid
@@ -812,7 +598,6 @@ button:focus {
     }
 
     .software-item {
-        padding: var(--spacing-sm);
 
         h3 {
             font-size: 1rem;
@@ -853,11 +638,6 @@ button:focus {
         max-height: 90vh;
         height: auto;
         margin: 0 auto;
-        transition: opacity 0.2s ease;
-    }
-
-    &:hover img {
-        opacity: 0.95;
     }
 }
 
@@ -892,7 +672,18 @@ button:focus {
     }
 }
 
-// GLightbox overrides
+// Keep lightbox controls visible at rest.
+.glightbox-clean.glightbox-container {
+    .gclose, .gprev, .gnext {
+        opacity: 1;
+        background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    .gbtn.disabled {
+        opacity: 0.4;
+    }
+}
+
 .gslide-description {
     background: transparent !important;
 }
@@ -934,15 +725,9 @@ h4.gslide-title {
     border: 1px solid var(--color-border);
     border-radius: 999px;
     cursor: pointer;
-    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-
-    &:hover {
-        color: var(--color-primary);
-        border-color: var(--color-primary-light);
-    }
 
     &.is-active {
-        color: #ffffff;
+        color: var(--color-background);
         background-color: var(--color-primary);
         border-color: var(--color-primary);
     }
@@ -979,12 +764,6 @@ h4.gslide-title {
             color: var(--color-primary);
             text-decoration: none;
             font-weight: 500;
-            transition: color 0.2s ease;
-
-            &:hover {
-                color: var(--color-primary-light);
-                text-decoration: underline;
-            }
 
             &:visited {
                 color: var(--color-primary-dark);
@@ -1016,7 +795,6 @@ table {
     margin: var(--spacing-lg) 0;
     font-size: 0.9rem;
     background-color: var(--color-background);
-    box-shadow: var(--shadow-sm);
     border-radius: var(--border-radius-md);
 
     // Make tables wider than content on desktop and center them
@@ -1046,7 +824,7 @@ table {
         top: 0;
         z-index: 10;
         background-color: var(--color-primary);
-        color: white;
+        color: var(--color-background);
 
         th {
             padding: var(--spacing-sm) var(--spacing-md);
@@ -1055,37 +833,12 @@ table {
             border-bottom: 2px solid var(--color-primary-dark);
             background-color: var(--color-primary);
             white-space: nowrap;
-            position: relative;
-
-            // Add subtle shadow to indicate stickiness when scrolled
-            &::after {
-                content: '';
-                position: absolute;
-                left: 0;
-                right: 0;
-                bottom: -4px;
-                height: 4px;
-                background: linear-gradient(to bottom, rgba(0,0,0,0.2), transparent);
-                opacity: 0;
-                transition: opacity 0.2s ease;
-            }
-        }
-
-        // Show shadow when user has scrolled
-        &[data-stuck]::after,
-        th::after {
-            opacity: 1;
         }
     }
 
     tbody {
         tr {
             border-bottom: var(--border-width) solid var(--color-border);
-            transition: background-color 0.2s ease;
-
-            &:hover {
-                background-color: var(--color-surface);
-            }
 
             &:last-child {
                 border-bottom: none;
@@ -1120,10 +873,6 @@ table {
     &.table-striped tbody tr:nth-child(even) {
         background-color: var(--color-surface);
     }
-
-    &.table-hover tbody tr:hover {
-        background-color: var(--color-surface);
-    }
 }
 
 // Responsive table wrapper for mobile
@@ -1155,10 +904,6 @@ table {
             border-radius: 4px;
             border: 2px solid transparent;
             background-clip: content-box;
-
-            &:hover {
-                background-color: var(--color-text-muted);
-            }
         }
 
         thead th {
