@@ -9,6 +9,9 @@ url: "https://slhck.info" # the base hostname & protocol for your site, e.g. htt
 twitter_username: slhck
 github_username:  slhck
 
+# Serve on all IPv4 interfaces, including Tailscale
+host: 0.0.0.0
+
 # Build settings
 markdown: kramdown
 # theme: minima  # Theme vendored into project
