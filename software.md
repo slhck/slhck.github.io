@@ -69,6 +69,11 @@ permalink: /software/
 </div>
 
 <div class="software-item">
+<h3><a href="https://github.com/slhck/h26x-extractor"><img class="software-icon" src="{{ '/assets/images/software/h26x-extractor.png' | relative_url }}" alt="" width="32" height="32" loading="lazy"> h26x-extractor</a></h3>
+<p>Extract NAL units from H.264 bitstreams and decode their type and content.</p>
+</div>
+
+<div class="software-item">
 <h3>🔢 <a href="https://github.com/slhck/ffmpeg-debug-qp">ffmpeg-debug-qp</a></h3>
 <p>A script for debugging QP values from video streams</p>
 </div>
@@ -77,6 +82,16 @@ permalink: /software/
 <h3>🔍 <a href="https://github.com/slhck/video-offset-finder">video-offset-finder</a></h3>
 <p>Find the temporal offset between two videos using perceptual hashing or SAD</p>
 </div>
+
+<div class="software-item">
+<h3>🎛️ <a href="https://github.com/slhck/LedayTape">Leday Tape</a></h3>
+<p>A variable-speed delay that changes the pitch and duration of each repeat. Available as a VST3 or AU plugin and a standalone app.</p>
+</div>
+
+<div class="software-item">
+<h3>🎥 <a href="https://github.com/slhck/cdvl-crawler">cdvl-crawler</a></h3>
+<p>Collect metadata and download research videos from the Consumer Digital Video Library.</p>
+</div>
 </div>
 </div>
 
@@ -84,6 +99,31 @@ permalink: /software/
 <h2>🛠️ Other Software</h2>
 
 <div class="software-grid">
+<div class="software-item">
+<h3>🖼️ <a href="https://github.com/slhck/vscode-image-converter">vscode-image-converter</a></h3>
+<p>Convert and resize images directly in the VS Code Explorer.</p>
+</div>
+
+<div class="software-item">
+<h3>📝 <a href="https://github.com/slhck/trello-markdown-editor">trello-markdown-editor</a></h3>
+<p>Edit Trello cards in plain Markdown with this Chrome extension.</p>
+</div>
+
+<div class="software-item">
+<h3>🔎 <a href="https://github.com/slhck/scrub-agent-sessions">scrub-agent-sessions</a></h3>
+<p>Find and redact secrets in Claude Code, Codex and Pi session logs with Gitleaks.</p>
+</div>
+
+<div class="software-item">
+<h3>🔄 <a href="https://github.com/slhck/sync-claude-memory">sync-claude-memory</a></h3>
+<p>Sync project memory between Claude Code and Codex CLI.</p>
+</div>
+
+<div class="software-item">
+<h3>🌡️ <a href="https://github.com/slhck/weather-monitor">weather-monitor</a></h3>
+<p>Show the local temperature in the macOS menu bar and Dock.</p>
+</div>
+
 <div class="software-item">
 <h3>📥 <a href="https://github.com/slhck/itu-sync">itu-sync</a></h3>
 <p>Sync ITU documents to your local machine.</p>
@@ -113,9 +153,19 @@ permalink: /software/
 </div>
 
 <div class="content-card">
-<h2>🌐 Websites & Helper Tools</h2>
+<h2>🌐 Websites, Games & Learning Resources</h2>
 
 <div class="software-grid">
+<div class="software-item">
+<h3>🚀 <a href="https://slhck.info/overtip/">Overtip</a></h3>
+<p>Tip over stacks of crates to help a robot reach its rocket in this 3D puzzle game.</p>
+</div>
+
+<div class="software-item">
+<h3>🎓 <a href="https://slhck.info/ffmpeg-encoding-course/">FFmpeg Encoding and Editing Course</a></h3>
+<p>Learn to encode, edit and inspect video with FFmpeg using slides and hands-on examples.</p>
+</div>
+
 <div class="software-item">
 <h3>📅 <a href="https://slhck.info/image-to-ics/">image-to-ics</a></h3>
 <p>Convert an image to an ICS file via OpenAI Vision.</p>
@@ -144,7 +194,6 @@ permalink: /software/
 
 <ul>
 <li><a href="https://github.com/slhck/active-video-probe">active-video-probe</a> - An Active Video Probe demo for Google Chrome running HTML5 and YouTube video.</li>
-<li><a href="https://github.com/slhck/h26x-extractor"><img class="software-icon" src="{{ '/assets/images/software/h26x-extractor.png' | relative_url }}" alt="" width="32" height="32" loading="lazy"> h26x-extractor</a> - Extracts NAL units from H.264 bitstreams and decodes their type and content</li>
 </ul>
 
 <h3>Web</h3>
